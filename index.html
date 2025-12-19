@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <title>Prezentare Catalog</title>
+  <style>
+    body {
+      background: #222;
+      margin: 0;
+      padding: 0;
+      font-family: 'Georgia', serif;
+      color: #f4c542;
+      text-align: center;
+    }
+
+    .intro {
+      margin-top: 40px;
+      font-size: 20px;
+      letter-spacing: 0.5px;
+    }
+
+    .slideshow {
+      position: relative;
+      width: 100%;
+      max-width: 800px;
+      margin: 40px auto;
+      overflow: hidden;
+      border: 6px solid #C2A878;
+      border-radius: 18px;
+      box-shadow: 0 0 18px rgba(194,168,120,0.35);
+      background: #000;
+    }
+
+    .slideshow img {
+      position: absolute;
+      top: 0; 
+      left: 0;
+      width: 100%;
+      height: auto;
+      opacity: 0;
+      transition: opacity 1s ease-in-out;
+    }
+
+    .slideshow img.active {
+      opacity: 1;
+      animation: zoom 2s ease-in-out;
+    }
+
+    @keyframes zoom {
+      from { transform: scale(1); }
+      to   { transform: scale(1.05); }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="intro">Prezentarea începe...</div>
+
+<div class="slideshow">
+  <img src="https://i.ibb.co/Kg6jhvY/2-Bani-1900.webp" alt="Imagine 1">
+  <img src="https://i.ibb.co/sV1B9J4/4555-2021-02-02-12-09-UTC.webp" alt="Imagine 2">
+  <img src="https://i.ibb.co/67B9wKS/DSC08235.webp" alt="Imagine 3">
+  <img src="https://i.ibb.co/DPj8WvK/DC0974edit.webp" alt="Imagine 4">
+  <img src="https://i.ibb.co/CPMsNL9/peg5-2021-02-02-12-09-UTC.webp" alt="Imagine 5">
+  <img src="https://i.ibb.co/wHfMCbQ/hgsf-2021-02-02-10-29-UTC.webp" alt="Imagine 6">
+  <img src="https://i.ibb.co/r7NzScp/ordinul-lunci-clasa-a-3-a-model-P-R-pe-arg-3.webp" alt="Imagine 7">
+  <img src="https://i.ibb.co/PG2ThzK/Screenshot-2025-12-18-205917.webp" alt="Imagine 8">
+  <img src="https://i.ibb.co/NdMb0Dt/Screenshot-2025-12-18-210828.webp" alt="Imagine 9">
+  <img src="https://i.ibb.co/qXnmHXJ/SWITZERLAND-Circa-1900-manufacturer-Schelha.webp" alt="Imagine 10">
+</div>
+
+<script>
+  let slides = document.querySelectorAll('.slideshow img');
+  let index = 0;
+
+  function showSlide() {
+    slides.forEach((img, i) => img.classList.toggle('active', i === index));
+    index++;
+
+    if (index < slides.length) {
+      setTimeout(showSlide, 2000);
+    }
+  }
+
+  showSlide();
+</script>
+
+</body>
+</html>
